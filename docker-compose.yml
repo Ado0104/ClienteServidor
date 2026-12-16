@@ -1,0 +1,61 @@
+services:
+  db:
+    image: postgres:14
+    container_name: gym_db_node
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_dev_password
+      POSTGRES_DB: gimnasio_db
+    volumes:
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    networks:
+      gym_net:
+        ipv4_address: 172.28.0.30
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d gimnasio_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  servidor:
+    image: php:8.1-cli
+    container_name: gym_server_node
+    working_dir: /app
+    volumes:
+      - .:/app
+    environment:
+      DB_HOST: 172.28.0.30
+      DB_PORT: "5432"
+      DB_NAME: gimnasio_db
+      DB_USER: postgres
+      DB_PASS: postgres_dev_password
+    command: >
+      sh -c "apt-get update && apt-get install -y libpq-dev && docker-php-ext-install pdo_pgsql && php -S 0.0.0.0:8082 -t /app/public"
+    ports:
+      - "8082:8082"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      gym_net:
+        ipv4_address: 172.28.0.20
+
+  cliente:
+    image: nginx:alpine
+    container_name: gym_client_node
+    volumes:
+      - ./client:/usr/share/nginx/html:ro
+    ports:
+      - "8081:80"
+    depends_on:
+      - servidor
+    networks:
+      gym_net:
+        ipv4_address: 172.28.0.10
+
+networks:
+  gym_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

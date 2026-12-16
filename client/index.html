@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gimnasio MVC - Nodo Cliente (Arquitectura 2 Nodos)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#content">Saltar al contenido principal</a>
+
+    <div class="node-telemetry-bar" aria-label="Estado de nodos Cliente-Servidor">
+        <div class="container">
+            <span class="node-pill">NODO 1 (CLIENTE): <strong id="client-node-ip">-</strong></span>
+            <span class="node-pill">NODO 2 (SERVIDOR): <strong id="server-node-ip">-</strong></span>
+            <span class="node-pill">ESTADO HTTP: <strong id="connection-status">Inicializando...</strong></span>
+        </div>
+    </div>
+
+    <header class="header site-header">
+        <div class="container">
+            <div class="brand-group">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <a href="#member" data-controller="member" class="logo js-nav-module">Gimnasio MVC</a>
+                <span class="brand-badge">Modo 2 Nodos</span>
+            </div>
+            <nav class="nav" aria-label="Navegación principal">
+                <a href="#member" data-controller="member" class="nav-link js-nav-module" aria-current="page">Miembros</a>
+                <a href="#class" data-controller="class" class="nav-link js-nav-module">Clases</a>
+                <a href="#payment" data-controller="payment" class="nav-link js-nav-module">Pagos</a>
+                <a href="#service" data-controller="service" class="nav-link js-nav-module">Servicios</a>
+                <a href="#locker" data-controller="locker" class="nav-link js-nav-module">Casilleros</a>
+                <a href="#routine" data-controller="routine" class="nav-link js-nav-module">Rutinas</a>
+                <a href="#diet" data-controller="diet" class="nav-link js-nav-module">Dietas</a>
+                <a href="#access" data-controller="access" class="nav-link js-nav-module">Accesos</a>
+                <a href="#product" data-controller="product" class="nav-link js-nav-module">Productos</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="content" class="main container">
+        <p>Conectando con el Nodo Servidor...</p>
+    </main>
+
+    <section class="container" aria-label="Monitor de peticiones Cliente-Servidor">
+        <div class="network-log-panel">
+            <h3>Monitor de Comunicación HTTP (Nodo Cliente &rarr; Nodo Servidor)</h3>
+            <ul id="network-log" class="network-log-list"></ul>
+        </div>
+    </section>
+
+    <dialog id="confirm-delete-dialog" class="confirm-dialog" aria-labelledby="confirm-delete-title">
+        <h2 id="confirm-delete-title">Confirmar eliminación</h2>
+        <p id="confirm-delete-message">Esta acción eliminará el registro seleccionado.</p>
+        <form method="dialog" class="confirm-dialog-actions">
+            <button type="submit" value="cancel" class="btn btn-secondary" autofocus>Cancelar</button>
+            <button type="submit" value="confirm" class="btn btn-danger">Eliminar</button>
+        </form>
+    </dialog>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Sistema de Gestión de Gimnasio - Arquitectura Cliente-Servidor Distribuida</p>
+            <p><small id="footer-nodes">CLIENTE: Nodo 1 | SERVIDOR: Nodo 2 (PHP + PostgreSQL)</small></p>
+        </div>
+    </footer>
+
+    <script src="/config.js"></script>
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/client.js"></script>
+</body>
+</html>
